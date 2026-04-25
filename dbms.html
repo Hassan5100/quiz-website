@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Git Quiz</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f6f8;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .question {
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .option {
+      padding: 12px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .option:hover {
+      background: #f0f0f0;
+    }
+
+    .correct {
+      background: #d4edda;
+      border-color: #28a745;
+    }
+
+    .wrong {
+      background: #f8d7da;
+      border-color: #dc3545;
+    }
+
+    .disabled {
+      pointer-events: none;
+      opacity: 0.8;
+    }
+
+    .result {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>🔹 DBMS Quiz</h1>
+
+<div class="container" id="quiz-container"></div>
+
+<script>
+
+  const questions = [
+  { q: "DBMS stands for:", options: ["Data Backup System","Database Management System","Data Basic System","Database Main System"], answer: 1 },
+  { q: "A database is:", options: ["Programs","Collection of data","OS","Hardware"], answer: 1 },
+  { q: "DBMS is used to:", options: ["Store data","Manage data","Retrieve data","All"], answer: 3 },
+  { q: "Example of DBMS:", options: ["MySQL","Oracle","SQL Server","All"], answer: 3 },
+  { q: "Which is NOT DBMS?", options: ["MySQL","MongoDB","Windows","PostgreSQL"], answer: 2 },
+
+  { q: "SQL stands for:", options: ["Simple Query Language","Structured Query Language","Sequential Query Language","System Query Language"], answer: 1 },
+  { q: "SQL is used to:", options: ["Query data","Insert data","Update data","All"], answer: 3 },
+  { q: "Retrieve data command:", options: ["INSERT","SELECT","DELETE","UPDATE"], answer: 1 },
+  { q: "Insert data command:", options: ["ADD","INSERT","PUT","SAVE"], answer: 1 },
+  { q: "Delete data command:", options: ["REMOVE","DELETE","DROP","CLEAR"], answer: 1 },
+
+  { q: "Primary key is:", options: ["Duplicate","Unique","Nullable","Optional"], answer: 1 },
+  { q: "Foreign key:", options: ["Unique","Reference another table","Duplicate","Primary key"], answer: 1 },
+  { q: "Candidate key:", options: ["Possible primary key","Foreign key","Duplicate key","Index"], answer: 0 },
+  { q: "Composite key:", options: ["One column","Multiple columns","No column","Random"], answer: 1 },
+  { q: "Super key:", options: ["Unique identifier set","Only primary key","Foreign key","None"], answer: 0 },
+
+  { q: "NOT NULL means:", options: ["Must have value","Optional","Duplicate","Empty"], answer: 0 },
+  { q: "UNIQUE constraint:", options: ["Duplicate allowed","Only one value","Unique values","Empty"], answer: 2 },
+  { q: "DEFAULT constraint:", options: ["Default value","Null","Duplicate","Delete"], answer: 0 },
+  { q: "CHECK constraint:", options: ["Validate condition","Delete row","Update row","None"], answer: 0 },
+  { q: "PRIMARY KEY ensures:", options: ["Unique + not null","Null allowed","Duplicate allowed","None"], answer: 0 },
+
+  { q: "INNER JOIN returns:", options: ["Matching rows","All rows","Left only","Right only"], answer: 0 },
+  { q: "LEFT JOIN returns:", options: ["Matching","Left all rows","Right only","None"], answer: 1 },
+  { q: "RIGHT JOIN returns:", options: ["Left rows","Right all rows","Matching only","None"], answer: 1 },
+  { q: "FULL JOIN returns:", options: ["Matching","All rows both","Left only","Right only"], answer: 1 },
+  { q: "CROSS JOIN:", options: ["Cartesian product","Matching","Left join","None"], answer: 0 },
+
+  { q: "WHERE clause:", options: ["Filter rows","Sort rows","Group rows","Delete rows"], answer: 0 },
+  { q: "ORDER BY:", options: ["Filter","Sort","Group","Join"], answer: 1 },
+  { q: "GROUP BY:", options: ["Group rows","Delete rows","Filter","Sort"], answer: 0 },
+  { q: "HAVING used with:", options: ["WHERE","GROUP BY","ORDER BY","SELECT"], answer: 1 },
+  { q: "LIMIT is used to:", options: ["Restrict rows","Delete rows","Update rows","Insert"], answer: 0 },
+
+  { q: "COUNT():", options: ["Sum","Count rows","Avg","Max"], answer: 1 },
+  { q: "SUM():", options: ["Total","Count","Avg","Min"], answer: 0 },
+  { q: "AVG():", options: ["Sum","Average","Count","Max"], answer: 1 },
+  { q: "MAX():", options: ["Largest","Smallest","Count","Sum"], answer: 0 },
+  { q: "MIN():", options: ["Largest","Smallest","Count","Sum"], answer: 1 },
+
+  { q: "1NF removes:", options: ["Repeating groups","Partial dependency","Transitive dependency","None"], answer: 0 },
+  { q: "2NF removes:", options: ["Repeating","Partial dependency","Transitive","None"], answer: 1 },
+  { q: "3NF removes:", options: ["Repeating","Partial","Transitive","None"], answer: 2 },
+  { q: "Normalization reduces:", options: ["Redundancy","Speed","Memory","Code"], answer: 0 },
+  { q: "Denormalization:", options: ["Increase redundancy","Improve performance","Both","None"], answer: 2 },
+
+  { q: "Index improves:", options: ["Insert","Search speed","Delete","Update"], answer: 1 },
+  { q: "View is:", options: ["Virtual table","Real table","Database","Index"], answer: 0 },
+  { q: "Stored procedure:", options: ["Function","Precompiled SQL","Table","Query"], answer: 1 },
+  { q: "Trigger:", options: ["Manual","Auto action","Query","Table"], answer: 1 },
+  { q: "ACID stands for:", options: ["Atomicity Consistency Isolation Durability","Action Control Input Data","Access Control Insert Delete","None"], answer: 0 },
+
+  { q: "Transaction:", options: ["Single query","Group operations","Table","Index"], answer: 1 },
+  { q: "COMMIT:", options: ["Save","Undo","Delete","Insert"], answer: 0 },
+  { q: "ROLLBACK:", options: ["Save","Undo","Delete","Insert"], answer: 1 },
+  { q: "Schema:", options: ["Structure of DB","Data","Table","Query"], answer: 0 },
+  { q: "Table:", options: ["Rows and columns","Only rows","Only columns","None"], answer: 0 }
+];
+
+
+const container = document.getElementById("quiz-container");
+
+questions.forEach((item, index) => {
+  const card = document.createElement("div");
+  card.className = "card";
+
+  const question = document.createElement("div");
+  question.className = "question";
+  question.innerText = "Question " + (index + 1) + ": " + item.q;
+
+  card.appendChild(question);
+
+  const result = document.createElement("div");
+  result.className = "result";
+
+  item.options.forEach((opt, i) => {
+    const option = document.createElement("div");
+    option.className = "option";
+    option.innerText = opt;
+
+    option.onclick = () => {
+      const allOptions = card.querySelectorAll(".option");
+
+      allOptions.forEach(o => o.classList.add("disabled"));
+
+      if (i === item.answer) {
+        option.classList.add("correct");
+        result.innerText = "Correct";
+        result.style.color = "green";
+      } else {
+        option.classList.add("wrong");
+        allOptions[item.answer].classList.add("correct");
+        result.innerText = "Incorrect. Correct answer: " + item.options[item.answer];
+        result.style.color = "red";
+      }
+    };
+
+    card.appendChild(option);
+  });
+
+  card.appendChild(result);
+  container.appendChild(card);
+});
+</script>
+
+</body>
+</html>

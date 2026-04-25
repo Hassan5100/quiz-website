@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Git Quiz</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f6f8;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .question {
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .option {
+      padding: 12px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .option:hover {
+      background: #f0f0f0;
+    }
+
+    .correct {
+      background: #d4edda;
+      border-color: #28a745;
+    }
+
+    .wrong {
+      background: #f8d7da;
+      border-color: #dc3545;
+    }
+
+    .disabled {
+      pointer-events: none;
+      opacity: 0.8;
+    }
+
+    .result {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>🔹 Docker Quiz</h1>
+
+<div class="container" id="quiz-container"></div>
+
+<script>
+
+const questions = [
+  { q: "Docker is:", options: ["Lang","Container platform","DB","OS"], answer: 1 },
+  { q: "Container:", options: ["VM","Lightweight env","OS","Script"], answer: 1 },
+  { q: "Image:", options: ["Template","Running","File","Script"], answer: 0 },
+  { q: "Uses:", options: ["Virtualization","Containerization","Compile","None"], answer: 1 },
+  { q: "Used for:", options: ["Deploy","Package","Isolate","All"], answer: 3 },
+
+  { q: "Build:", options: ["run","build","start","exec"], answer: 1 },
+  { q: "Run:", options: ["start","run","create","exec"], answer: 1 },
+  { q: "List containers:", options: ["ps","list","show","view"], answer: 0 },
+  { q: "Stop:", options: ["kill","stop","end","remove"], answer: 1 },
+  { q: "Remove:", options: ["delete","rm","remove","clear"], answer: 1 },
+
+  { q: "List images:", options: ["images","list","show","view"], answer: 0 },
+  { q: "Remove image:", options: ["delete","rmi","rm","clear"], answer: 1 },
+  { q: "Pull:", options: ["fetch","pull","get","clone"], answer: 1 },
+  { q: "Push:", options: ["send","push","upload","move"], answer: 1 },
+  { q: "Stored in:", options: ["Registry","Container","File","OS"], answer: 0 },
+
+  { q: "Dockerfile:", options: ["Script","Config","Both","None"], answer: 2 },
+  { q: "FROM:", options: ["Base image","Cmd","File","Var"], answer: 0 },
+  { q: "RUN:", options: ["Execute","Copy","Start","Stop"], answer: 0 },
+  { q: "COPY:", options: ["Copy","Run","Delete","Move"], answer: 0 },
+  { q: "CMD:", options: ["Default cmd","Copy","Delete","Stop"], answer: 0 },
+
+  { q: "Port map:", options: ["-p","-m","-n","-c"], answer: 0 },
+  { q: "Example:", options: ["8080:80","80","-p80","-c80"], answer: 0 },
+  { q: "Expose:", options: ["EXPOSE","PORT","OPEN","MAP"], answer: 0 },
+  { q: "Network:", options: ["bridge","host","none","All"], answer: 3 },
+  { q: "Default net:", options: ["bridge","host","none","All"], answer: 0 },
+
+  { q: "Volume:", options: ["Storage","Network","Image","Script"], answer: 0 },
+  { q: "Used for:", options: ["Persist","Net","Security","Log"], answer: 0 },
+  { q: "Mount:", options: ["-v","-m","-d","-c"], answer: 0 },
+  { q: "Bind:", options: ["Local map","Image","Container","None"], answer: 0 },
+  { q: "Data lost:", options: ["Yes","No","Sometimes","Never"], answer: 0 },
+
+  { q: "Docker Hub:", options: ["Registry","Editor","OS","DB"], answer: 0 },
+  { q: "Isolated:", options: ["Yes","No","Sometimes","None"], answer: 0 },
+  { q: "Share kernel:", options: ["Yes","No","Sometimes","None"], answer: 0 },
+  { q: "Lightweight:", options: ["Docker","VM","Same","None"], answer: 0 },
+  { q: "Restart:", options: ["restart","run","start","stop"], answer: 0 },
+
+  { q: "Exec:", options: ["exec","run","start","open"], answer: 0 },
+  { q: "Detached:", options: ["-d","-a","-p","-v"], answer: 0 },
+  { q: "Interactive:", options: ["-it","-d","-p","-v"], answer: 0 },
+  { q: "Logs:", options: ["logs","show","view","info"], answer: 0 },
+  { q: "Inspect:", options: ["inspect","check","info","show"], answer: 0 },
+
+  { q: "Remove all:", options: ["rm all","prune","clean","delete"], answer: 1 },
+  { q: "Remove unused:", options: ["clean","image prune","delete","remove"], answer: 1 },
+  { q: "Container ID:", options: ["Unique","Name","Image","File"], answer: 0 },
+  { q: "Tag:", options: ["Version","Name","File","Container"], answer: 0 },
+  { q: "Latest:", options: ["Default","Old","New","None"], answer: 0 },
+
+  { q: "Compose:", options: ["Multi container","Image","Script","DB"], answer: 0 },
+  { q: "YAML:", options: ["Compose","Dockerfile","Script","None"], answer: 0 },
+  { q: "Service:", options: ["Container","Image","File","OS"], answer: 0 },
+  { q: "Scale:", options: ["scale","compose scale","up scale","run scale"], answer: 1 },
+  { q: "Improves:", options: ["Deploy","Portable","Consistent","All"], answer: 3 }
+];
+
+
+const container = document.getElementById("quiz-container");
+
+questions.forEach((item, index) => {
+  const card = document.createElement("div");
+  card.className = "card";
+
+  const question = document.createElement("div");
+  question.className = "question";
+  question.innerText = "Question " + (index + 1) + ": " + item.q;
+
+  card.appendChild(question);
+
+  const result = document.createElement("div");
+  result.className = "result";
+
+  item.options.forEach((opt, i) => {
+    const option = document.createElement("div");
+    option.className = "option";
+    option.innerText = opt;
+
+    option.onclick = () => {
+      const allOptions = card.querySelectorAll(".option");
+
+      allOptions.forEach(o => o.classList.add("disabled"));
+
+      if (i === item.answer) {
+        option.classList.add("correct");
+        result.innerText = "Correct";
+        result.style.color = "green";
+      } else {
+        option.classList.add("wrong");
+        allOptions[item.answer].classList.add("correct");
+        result.innerText = "Incorrect. Correct answer: " + item.options[item.answer];
+        result.style.color = "red";
+      }
+    };
+
+    card.appendChild(option);
+  });
+
+  card.appendChild(result);
+  container.appendChild(card);
+});
+</script>
+
+</body>
+</html>

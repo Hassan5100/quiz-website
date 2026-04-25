@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Git Quiz</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f6f8;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .question {
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .option {
+      padding: 12px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .option:hover {
+      background: #f0f0f0;
+    }
+
+    .correct {
+      background: #d4edda;
+      border-color: #28a745;
+    }
+
+    .wrong {
+      background: #f8d7da;
+      border-color: #dc3545;
+    }
+
+    .disabled {
+      pointer-events: none;
+      opacity: 0.8;
+    }
+
+    .result {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>🔹 .NET Quiz</h1>
+
+<div class="container" id="quiz-container"></div>
+
+<script>
+
+const questions = [
+  { q: ".NET is:", options: ["Language","Framework","DB","OS"], answer: 1 },
+  { q: "C# is:", options: ["Framework","Language","OS","DB"], answer: 1 },
+  { q: "Developed by:", options: ["Google","Microsoft","Apple","IBM"], answer: 1 },
+  { q: "CLR:", options: ["Runtime","Compiler","OS","DB"], answer: 0 },
+  { q: "Supports:", options: ["One lang","Many","None","Java only"], answer: 1 },
+
+  { q: "Entry point:", options: ["start","main","Main","run"], answer: 2 },
+  { q: "Namespace:", options: ["include","using","import","package"], answer: 1 },
+  { q: "Class:", options: ["object","class","struct","define"], answer: 1 },
+  { q: "Create obj:", options: ["create","new","make","object"], answer: 1 },
+  { q: "Method:", options: ["Var","Function","Class","Obj"], answer: 1 },
+
+  { q: "int:", options: ["Number","Text","Bool","Char"], answer: 0 },
+  { q: "bool:", options: ["True/False","Number","Text","Char"], answer: 0 },
+  { q: "string:", options: ["Text","Number","Bool","Char"], answer: 0 },
+  { q: "char:", options: ["Char","Text","Num","Bool"], answer: 0 },
+  { q: "decimal:", options: ["Precise num","Text","Bool","Char"], answer: 0 },
+
+  { q: "OOP:", options: ["Paradigm","DB","OS","Compiler"], answer: 0 },
+  { q: "Encapsulation:", options: ["Hide data","Show","Delete","Copy"], answer: 0 },
+  { q: "Inheritance:", options: ["Reuse","Delete","Copy","None"], answer: 0 },
+  { q: "Polymorphism:", options: ["One","Many","None","Delete"], answer: 1 },
+  { q: "Abstraction:", options: ["Hide details","Show","Delete","None"], answer: 0 },
+
+  { q: "if:", options: ["Loop","Condition","Func","Class"], answer: 1 },
+  { q: "for:", options: ["Loop","Cond","Func","Class"], answer: 0 },
+  { q: "while:", options: ["Loop","Cond","Func","Class"], answer: 0 },
+  { q: "switch:", options: ["Multi cond","Loop","Func","Class"], answer: 0 },
+  { q: "break:", options: ["Exit","Continue","Start","End"], answer: 0 },
+
+  { q: "Exception:", options: ["Error","Loop","Var","Class"], answer: 0 },
+  { q: "try:", options: ["Test code","Catch","Throw","None"], answer: 0 },
+  { q: "catch:", options: ["Handle error","Throw","Ignore","None"], answer: 0 },
+  { q: "finally:", options: ["Always run","Never","Error only","Loop"], answer: 0 },
+  { q: "throw:", options: ["Create error","Delete","Ignore","None"], answer: 0 },
+
+  { q: "Array:", options: ["Fixed","Dynamic","Var","Obj"], answer: 0 },
+  { q: "List:", options: ["Dynamic","Fixed","Static","None"], answer: 0 },
+  { q: "Dictionary:", options: ["Key-value","List","Array","Text"], answer: 0 },
+  { q: "Index:", options: ["0","1","-1","2"], answer: 0 },
+  { q: "Length:", options: ["Length","size","count","len"], answer: 0 },
+
+  { q: "public:", options: ["Everywhere","Private","Protected","None"], answer: 0 },
+  { q: "private:", options: ["Inside class","Everywhere","Outside","None"], answer: 0 },
+  { q: "static:", options: ["Shared","Unique","Local","None"], answer: 0 },
+  { q: "interface:", options: ["Blueprint","Class","Obj","Var"], answer: 0 },
+  { q: "abstract:", options: ["No instance","Yes","Func","Var"], answer: 0 },
+
+  { q: "overload:", options: ["Same name diff params","Same","Diff","None"], answer: 0 },
+  { q: "override:", options: ["Redefine","Delete","Copy","None"], answer: 0 },
+  { q: "constructor:", options: ["Init obj","Delete","Loop","Func"], answer: 0 },
+  { q: "destructor:", options: ["Destroy obj","Create","Loop","None"], answer: 0 },
+  { q: "namespace:", options: ["Group classes","Vars","Methods","Files"], answer: 0 },
+
+  { q: "using:", options: ["Import","Delete","Run","None"], answer: 0 },
+  { q: ".dll:", options: ["Library","Code","Script","OS"], answer: 0 },
+  { q: "GC:", options: ["Memory clean","File delete","Loop","None"], answer: 0 },
+  { q: "Value type:", options: ["Stack","Heap","Disk","None"], answer: 0 },
+  { q: "Ref type:", options: ["Heap","Stack","CPU","None"], answer: 0 }
+];
+
+
+const container = document.getElementById("quiz-container");
+
+questions.forEach((item, index) => {
+  const card = document.createElement("div");
+  card.className = "card";
+
+  const question = document.createElement("div");
+  question.className = "question";
+  question.innerText = "Question " + (index + 1) + ": " + item.q;
+
+  card.appendChild(question);
+
+  const result = document.createElement("div");
+  result.className = "result";
+
+  item.options.forEach((opt, i) => {
+    const option = document.createElement("div");
+    option.className = "option";
+    option.innerText = opt;
+
+    option.onclick = () => {
+      const allOptions = card.querySelectorAll(".option");
+
+      allOptions.forEach(o => o.classList.add("disabled"));
+
+      if (i === item.answer) {
+        option.classList.add("correct");
+        result.innerText = "Correct";
+        result.style.color = "green";
+      } else {
+        option.classList.add("wrong");
+        allOptions[item.answer].classList.add("correct");
+        result.innerText = "Incorrect. Correct answer: " + item.options[item.answer];
+        result.style.color = "red";
+      }
+    };
+
+    card.appendChild(option);
+  });
+
+  card.appendChild(result);
+  container.appendChild(card);
+});
+</script>
+
+</body>
+</html>

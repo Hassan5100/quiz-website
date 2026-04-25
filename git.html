@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Git Quiz</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f6f8;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .question {
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .option {
+      padding: 12px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .option:hover {
+      background: #f0f0f0;
+    }
+
+    .correct {
+      background: #d4edda;
+      border-color: #28a745;
+    }
+
+    .wrong {
+      background: #f8d7da;
+      border-color: #dc3545;
+    }
+
+    .disabled {
+      pointer-events: none;
+      opacity: 0.8;
+    }
+
+    .result {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>🔹 Git Quiz</h1>
+
+<div class="container" id="quiz-container"></div>
+
+<script>
+const questions = [
+  { q: "What is Git?", options: ["Programming language","Version control system","Database","OS"], answer: 1 },
+  { q: "Git was created by?", options: ["Bill Gates","Linus Torvalds","Elon Musk","Mark Zuckerberg"], answer: 1 },
+  { q: "Git is:", options: ["Centralized","Distributed","Static","None"], answer: 1 },
+  { q: "Repository means:", options: ["Folder for code","Database","Server","Backup only"], answer: 0 },
+  { q: ".git folder contains:", options: ["Source code","Metadata","Images","Logs only"], answer: 1 },
+
+  { q: "Initialize repo:", options: ["git start","git init","git create","git new"], answer: 1 },
+  { q: "Clone repo:", options: ["git copy","git clone","git fetch","git pull"], answer: 1 },
+  { q: "Stage changes:", options: ["git commit","git add","git push","git merge"], answer: 1 },
+  { q: "Commit changes:", options: ["git save","git commit","git push","git upload"], answer: 1 },
+  { q: "Push to remote:", options: ["git send","git push","git upload","git commit"], answer: 1 },
+
+  { q: "Create branch:", options: ["git branch name","git new","git create","git add"], answer: 0 },
+  { q: "Switch branch:", options: ["git move","git switch","git change","git branch"], answer: 1 },
+  { q: "Default branch:", options: ["dev","main/master","test","prod"], answer: 1 },
+  { q: "Merge branches:", options: ["git combine","git merge","git join","git connect"], answer: 1 },
+  { q: "Delete branch:", options: ["git remove","git delete","git branch -d","git erase"], answer: 2 },
+
+  { q: "Show commits:", options: ["git history","git log","git show","git commits"], answer: 1 },
+  { q: "Show changes:", options: ["git diff","git log","git show","git view"], answer: 0 },
+  { q: "HEAD represents:", options: ["First commit","Current commit pointer","Branch","File"], answer: 1 },
+  { q: "Undo commit safely:", options: ["git reset","git revert","git delete","git remove"], answer: 1 },
+  { q: "Check status:", options: ["git check","git status","git view","git info"], answer: 1 },
+
+  { q: "Add remote:", options: ["git remote add","git add remote","git connect","git link"], answer: 0 },
+  { q: "Fetch changes:", options: ["git fetch","git pull","git get","git sync"], answer: 0 },
+  { q: "Pull means:", options: ["Fetch+merge","Push","Delete","Clone"], answer: 0 },
+  { q: "Remote example:", options: ["GitHub","VS Code","Chrome","MySQL"], answer: 0 },
+  { q: "Origin means:", options: ["First file","Default remote","Branch","Commit"], answer: 1 },
+
+  { q: "Commit is:", options: ["Snapshot","File","Folder","Branch"], answer: 0 },
+  { q: "Staging area:", options: ["Temp before commit","Remote","Folder","Database"], answer: 0 },
+  { q: "Merge conflict:", options: ["Files deleted","Same line edited","Repo empty","Push fails"], answer: 1 },
+  { q: "Fork means:", options: ["Copy repo online","Delete repo","Merge repo","Clone local"], answer: 0 },
+  { q: "Pull request:", options: ["Request merge","Delete request","Clone request","Commit request"], answer: 0 },
+
+  { q: "git stash:", options: ["Delete code","Save temp changes","Commit code","Push code"], answer: 1 },
+  { q: "git rebase:", options: ["Merge alternative","Delete branch","Clone repo","Push"], answer: 0 },
+  { q: "git checkout:", options: ["Switch branch","Create branch","Both","None"], answer: 2 },
+  { q: ".gitignore:", options: ["Ignore files","Delete files","Merge","Commit"], answer: 0 },
+  { q: "Git tracks:", options: ["Files","Changes","Users","Branches"], answer: 1 },
+
+  { q: "Not Git hosting:", options: ["GitHub","GitLab","Bitbucket","MySQL"], answer: 3 },
+  { q: "git config:", options: ["Setup user","Push","Commit","Merge"], answer: 0 },
+  { q: "Local repo:", options: ["Your machine","Server","Cloud","None"], answer: 0 },
+  { q: "Commit message:", options: ["Empty","Descriptive","Long always","Random"], answer: 1 },
+  { q: "Git supports:", options: ["Versioning","Collaboration","Tracking","All"], answer: 3 },
+
+  { q: "Rename branch:", options: ["git rename","git branch -m","git move","git edit"], answer: 1 },
+  { q: "Delete remote branch:", options: ["git delete","git push origin --delete","git remove","git branch -d"], answer: 1 },
+  { q: "Git works offline:", options: ["Yes","No","Sometimes","Remote only"], answer: 0 },
+  { q: "Commit without message:", options: ["Allowed","Not normally","Always","Never"], answer: 1 },
+  { q: "Safe undo:", options: ["reset","revert","delete","remove"], answer: 1 },
+
+  { q: "GitHub is:", options: ["Tool","Hosting service","OS","Database"], answer: 1 },
+  { q: "Clone vs Pull:", options: ["Same","Clone first time","Pull update","Both B & C"], answer: 3 },
+  { q: "Workflow order:", options: ["add→commit→push","commit→add→push","push→commit","add→push"], answer: 0 }
+];
+
+const container = document.getElementById("quiz-container");
+
+questions.forEach((item, index) => {
+  const card = document.createElement("div");
+  card.className = "card";
+
+  const question = document.createElement("div");
+  question.className = "question";
+  question.innerText = "Question " + (index + 1) + ": " + item.q;
+
+  card.appendChild(question);
+
+  const result = document.createElement("div");
+  result.className = "result";
+
+  item.options.forEach((opt, i) => {
+    const option = document.createElement("div");
+    option.className = "option";
+    option.innerText = opt;
+
+    option.onclick = () => {
+      const allOptions = card.querySelectorAll(".option");
+
+      allOptions.forEach(o => o.classList.add("disabled"));
+
+      if (i === item.answer) {
+        option.classList.add("correct");
+        result.innerText = "Correct";
+        result.style.color = "green";
+      } else {
+        option.classList.add("wrong");
+        allOptions[item.answer].classList.add("correct");
+        result.innerText = "Incorrect. Correct answer: " + item.options[item.answer];
+        result.style.color = "red";
+      }
+    };
+
+    card.appendChild(option);
+  });
+
+  card.appendChild(result);
+  container.appendChild(card);
+});
+</script>
+
+</body>
+</html>

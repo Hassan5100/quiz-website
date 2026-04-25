@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Git Quiz</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f6f8;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .question {
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .option {
+      padding: 12px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .option:hover {
+      background: #f0f0f0;
+    }
+
+    .correct {
+      background: #d4edda;
+      border-color: #28a745;
+    }
+
+    .wrong {
+      background: #f8d7da;
+      border-color: #dc3545;
+    }
+
+    .disabled {
+      pointer-events: none;
+      opacity: 0.8;
+    }
+
+    .result {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>🔹 BASH Quiz</h1>
+
+<div class="container" id="quiz-container"></div>
+
+<script>
+
+const questions = [
+  { q: "Bash is:", options: ["Language","Shell interpreter","Database","OS"], answer: 1 },
+  { q: "Bash stands for:", options: ["Basic Shell","Bourne Again Shell","Binary Shell","Backend Shell"], answer: 1 },
+  { q: "Used for:", options: ["Web dev","System scripting","Games","Apps"], answer: 1 },
+  { q: "File extension:", options: [".exe",".sh",".txt",".bash"], answer: 1 },
+  { q: "Shebang:", options: ["#start","#!/bin/bash","run","begin"], answer: 1 },
+
+  { q: "Comment symbol:", options: ["//","#","<!--","/*"], answer: 1 },
+  { q: "Variable:", options: ["x=5","int x=5","x = 5","var x"], answer: 0 },
+  { q: "Access variable:", options: ["x","$x","@x","#x"], answer: 1 },
+  { q: "Print:", options: ["print","echo","show","display"], answer: 1 },
+  { q: "Input:", options: ["input","read","scan","get"], answer: 1 },
+
+  { q: "Redirect:", options: [">","<","|","&"], answer: 0 },
+  { q: "Append:", options: [">",">>","<","|"], answer: 1 },
+  { q: "Pipe:", options: [">","<","|","&"], answer: 2 },
+  { q: "If starts:", options: ["if","check","when","cond"], answer: 0 },
+  { q: "Equal:", options: ["=","==","===","eq"], answer: 1 },
+
+  { q: "Not equal:", options: ["!=","<>","!","=!"], answer: 0 },
+  { q: "Greater than:", options: [">","gt","-gt",">="], answer: 2 },
+  { q: "End if:", options: ["end","fi","done","stop"], answer: 1 },
+  { q: "Loop keyword:", options: ["loop","for","iterate","repeat"], answer: 1 },
+  { q: "While loop:", options: ["yes","while","loop","repeat"], answer: 1 },
+
+  { q: "Until loop:", options: ["until","loop","repeat","do"], answer: 0 },
+  { q: "Loop end:", options: ["end","done","stop","close"], answer: 1 },
+  { q: "Infinite loop:", options: ["while true","for","until false","Both"], answer: 3 },
+  { q: "List files:", options: ["dir","ls","list","show"], answer: 1 },
+  { q: "Change dir:", options: ["move","cd","go","open"], answer: 1 },
+
+  { q: "Current dir:", options: ["pwd","cd","dir","show"], answer: 0 },
+  { q: "Create file:", options: ["make","touch","create","new"], answer: 1 },
+  { q: "Remove file:", options: ["delete","rm","erase","remove"], answer: 1 },
+  { q: "chmod:", options: ["permission","change","chmod","allow"], answer: 2 },
+  { q: "Executable:", options: ["+x","run","exec","start"], answer: 0 },
+
+  { q: "Read perm:", options: ["r","w","x","d"], answer: 0 },
+  { q: "Write perm:", options: ["r","w","x","d"], answer: 1 },
+  { q: "Execute perm:", options: ["r","w","x","d"], answer: 2 },
+  { q: "Run script:", options: ["./file","bash file","Both","None"], answer: 2 },
+  { q: "Background:", options: ["&","*","#","@"], answer: 0 },
+
+  { q: "Kill:", options: ["kill","stop","end","close"], answer: 0 },
+  { q: "PID:", options: ["Process ID","User ID","Session ID","None"], answer: 0 },
+  { q: "ps:", options: ["Process list","File list","Dir list","None"], answer: 0 },
+  { q: "Env var:", options: ["PATH","HOME","USER","All"], answer: 3 },
+  { q: "Exit:", options: ["exit","stop","end","quit"], answer: 0 },
+
+  { q: "Debug:", options: ["bash -x","debug","trace","log"], answer: 0 },
+  { q: "Wildcard *:", options: ["One","All","None","Dir"], answer: 1 },
+  { q: "Wildcard ?:", options: ["One char","Many","None","All"], answer: 0 },
+  { q: "$?:", options: ["Status","Var","Loop","File"], answer: 0 },
+  { q: "$$:", options: ["PID","Var","Loop","File"], answer: 0 },
+
+  { q: "sleep:", options: ["Pause","Stop","Delete","Run"], answer: 0 },
+  { q: "clear:", options: ["Delete","Clear screen","Stop","Exit"], answer: 1 },
+  { q: "echo Hello:", options: ["Print","Input","Loop","Var"], answer: 0 },
+  { q: "ls -l:", options: ["List detail","Delete","Move","Copy"], answer: 0 },
+  { q: "mkdir:", options: ["Create dir","Delete dir","Move dir","None"], answer: 0 }
+];
+
+
+const container = document.getElementById("quiz-container");
+
+questions.forEach((item, index) => {
+  const card = document.createElement("div");
+  card.className = "card";
+
+  const question = document.createElement("div");
+  question.className = "question";
+  question.innerText = "Question " + (index + 1) + ": " + item.q;
+
+  card.appendChild(question);
+
+  const result = document.createElement("div");
+  result.className = "result";
+
+  item.options.forEach((opt, i) => {
+    const option = document.createElement("div");
+    option.className = "option";
+    option.innerText = opt;
+
+    option.onclick = () => {
+      const allOptions = card.querySelectorAll(".option");
+
+      allOptions.forEach(o => o.classList.add("disabled"));
+
+      if (i === item.answer) {
+        option.classList.add("correct");
+        result.innerText = "Correct";
+        result.style.color = "green";
+      } else {
+        option.classList.add("wrong");
+        allOptions[item.answer].classList.add("correct");
+        result.innerText = "Incorrect. Correct answer: " + item.options[item.answer];
+        result.style.color = "red";
+      }
+    };
+
+    card.appendChild(option);
+  });
+
+  card.appendChild(result);
+  container.appendChild(card);
+});
+</script>
+
+</body>
+</html>
